@@ -7,7 +7,7 @@ const REPO = 'https://github.com/Chimthuwu/PsydeClip';
 const RELEASE = REPO + '/releases/latest';
 /** Stable across versions: the release carries a versionless copy of the installer. */
 const SETUP = REPO + '/releases/latest/download/PsydeClip-Windows-Setup.exe';
-const VERSION = '4.4.0';
+const VERSION = '4.5.0';
 /** Demo video. The no-cookie domain is YouTube's privacy-enhanced embed. */
 const VIDEO_ID = 'bFeG41zjfh4';
 
@@ -217,8 +217,8 @@ const FEATURES = [
   },
   {
     icon: Radio,
-    title: 'Five live views',
-    body: 'Oscilloscope, spectrum, spectrogram, history and a MIDI piano roll, all reading the same signal in real time.',
+    title: 'Six live views',
+    body: 'Oscilloscope, spectrum, spectrogram, history, a MIDI piano roll and live speech-to-text, all fed by the same signal.',
   },
   {
     icon: Volume2,
