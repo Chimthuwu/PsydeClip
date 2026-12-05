@@ -24,11 +24,20 @@ Press **Save** and the last few minutes land on disk.
 |---|---|
 | 🔁 **Rolling buffer** | Keeps the last 1 minute to 1 hour in memory, ready to save |
 | 🎚️ **True loopback** | Record a specific output device through WASAPI |
-| 🌈 **Five live views** | Oscilloscope, spectrum, spectrogram, history and MIDI piano roll |
+| 🌈 **Six live views** | Oscilloscope, spectrum, spectrogram, history, MIDI piano roll and speech |
+| 💬 **Speech to text** | Live words from whatever your PC is playing, recognised on your own machine |
 | 🎼 **Audio to MIDI** | Transcribe a selection with Basic Pitch |
 | 🖱️ **Drag to export** | Drag a selection straight out as a WAV or MIDI file |
 | 💾 **Formats** | WebM/Opus, WAV or MP3 |
 | 🎨 **14 themes** | From classic terminal green to full synthwave |
+
+## 💬 Speech to text
+
+Turn on the **Speech** view. Rough words appear as they are spoken, and each phrase is then rewritten with punctuation once it ends.
+
+- Runs locally with [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx): a streaming Zipformer model for the live words and Whisper base.en for the finished phrases. No account or internet connection needed.
+- English only. It uses noticeably more CPU and memory, so it only runs while the Speech view is on.
+- Optional: add a [Groq](https://console.groq.com) API key in Settings to also transcribe each saved recording as a whole. **This uploads the saved file to Groq.** Without a key, nothing is uploaded.
 
 ## 📸 Screenshots
 
@@ -75,6 +84,7 @@ npm run dev
 ```
 
 `npm run package` builds the Windows app into `release/`.
+For speech to text in `npm run dev`, run `npm run models` once (about 500 MB to download, 220 MB kept).
 How it works, the project layout and testing are covered in the [development notes](docs/DEVELOPMENT.md).
 
 ## 🧾 License

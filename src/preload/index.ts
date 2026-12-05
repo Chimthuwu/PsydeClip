@@ -273,6 +273,27 @@ const api = {
     return () => ipcRenderer.removeListener(IpcChannel.loopbackEvent, wrap);
   },
 
+  setSpeechActive(on: boolean): Promise<void> {
+    return ipcRenderer.invoke(IpcChannel.speechSetActive, on);
+  },
+  pushSpeechAudio(pcm: Int16Array): void {
+    ipcRenderer.send(IpcChannel.speechPushAudio, pcm);
+  },
+  getSpeech(): Promise<import('../shared/types').SpeechState> {
+    return ipcRenderer.invoke(IpcChannel.speechGet);
+  },
+  clearSpeech(): Promise<void> {
+    return ipcRenderer.invoke(IpcChannel.speechClear);
+  },
+  transcribeSpeechFile(audioPath: string): Promise<{ ok: boolean; transcript?: string; error?: string }> {
+    return ipcRenderer.invoke(IpcChannel.speechTranscribeFile, audioPath);
+  },
+  onSpeech(handler: (s: import('../shared/types').SpeechState) => void): () => void {
+    const wrap = (_e: unknown, s: import('../shared/types').SpeechState) => handler(s);
+    ipcRenderer.on(IpcChannel.speechState, wrap);
+    return () => ipcRenderer.removeListener(IpcChannel.speechState, wrap);
+  },
+
   platform: process.platform,
 };
 

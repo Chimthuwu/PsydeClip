@@ -107,6 +107,13 @@ export default function App() {
       );
       // Fire-and-forget AFTER the success toast: the audio is on disk and the
       // recording is complete. Nothing below can undo that.
+      // Whole-file transcript through Groq, only for someone who added a key.
+      if (settings.groqApiKey && res.path) {
+        void window.api.transcribeSpeechFile(res.path).then((r) => {
+          if (!r.ok) emitToast('error', `Speech-to-text failed: ${r.error}`);
+          else emitToast('saved', r.transcript ? 'Transcript ready in the Speech view.' : 'No speech detected in that recording.');
+        });
+      }
       if (settings.transcribeOnSave && res.path) {
         // Show the notes in the piano-roll lane too, not just the toast + the
         // .mid on disk — the always-on MIDI toggle should feel like it did
@@ -409,8 +416,8 @@ export default function App() {
     clearBuffer();
     clearNoteLayers();
     setNoteLayer(null);
+    void window.api.clearSpeech();
     void handleSelectionChange(null);
-    emitToast('saved', 'Buffer cleared.');
   }, [clearBuffer, handleSelectionChange]);
 
   /**

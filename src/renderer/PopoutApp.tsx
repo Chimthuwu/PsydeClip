@@ -343,7 +343,7 @@ export default function PopoutApp() {
                   }
                   onClick={() => toggleMode(m)}
                 >
-                  {m === 'oscilloscope' ? '∿' : m === 'spectrum' ? '▥' : m === 'spectrogram' ? '▦' : m === 'midi' ? '🎹' : '◷'}
+                  {m === 'oscilloscope' ? '∿' : m === 'spectrum' ? '▥' : m === 'spectrogram' ? '▦' : m === 'midi' ? '🎹' : m === 'speech' ? '💬' : '◷'}
                 </button>
               );
             })}

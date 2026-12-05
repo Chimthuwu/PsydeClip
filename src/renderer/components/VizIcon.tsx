@@ -49,6 +49,13 @@ export function VizIcon({ mode }: { mode: VisualizerMode }) {
           <path d="M8 4.5V8l2.5 1.5" />
         </svg>
       );
+    case 'speech':
+      return (
+        <svg {...common}>
+          <path d="M2 3.5h12v7.5H7.5L4.5 14v-3H2z" />
+          <path d="M5 6.2h6M5 8.5h3.5" />
+        </svg>
+      );
     case 'midi':
       return (
         <svg {...common}>

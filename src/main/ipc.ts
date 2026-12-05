@@ -21,6 +21,7 @@ import {
   VisualizerMode,
   WindowAction,
 } from '../shared/types';
+import { getSpeech } from './transcribe/stt/live';
 import { applyLayout, performWindowAction, snapWindow, tempExpand } from './window-controls';
 import { removeAppBar } from './appbar';
 import {
@@ -249,6 +250,16 @@ export function registerIpc(ctx: IpcContext) {
 
   ipcMain.handle(IpcChannel.transcribeCancel, (_e, jobId: string): boolean =>
   cancelTranscription(jobId),
+  );
+
+  // ------- Speech-to-text ----------------------------------------------------
+
+  ipcMain.handle(IpcChannel.speechSetActive, (_e, on: boolean) => getSpeech().setActive(!!on));
+  ipcMain.on(IpcChannel.speechPushAudio, (_e, pcm: Int16Array) => getSpeech().pushPcm(pcm));
+  ipcMain.handle(IpcChannel.speechGet, () => getSpeech().snapshot());
+  ipcMain.handle(IpcChannel.speechClear, () => getSpeech().clear());
+  ipcMain.handle(IpcChannel.speechTranscribeFile, (_e, audioPath: string) =>
+    getSpeech().transcribeFile(audioPath, readSettings().groqApiKey),
   );
 
   // ------- Dedicated clip recording (streams to a temp file) ----------------
@@ -561,6 +572,7 @@ export function registerIpc(ctx: IpcContext) {
       vizItem('spectrum', 'Spectrum'),
       vizItem('spectrogram', 'Spectrogram'),
       vizItem('history', 'History'),
+      vizItem('speech', 'Speech'),
       { type: 'separator' },
       {
         label: 'Save as',

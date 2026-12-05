@@ -3264,3 +3264,51 @@ small {
   z-index: 12;
 }
 
+/* ── Speech transcript board ─────────────────────────────────────────── */
+.speech-track {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  /* Top room for the pane tag and the pop / close buttons. */
+  padding: 36px 14px 10px;
+  font-family: var(--font-ui);
+  color: var(--fg);
+  background: transparent;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.speech-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--line-soft);
+  line-height: 1.4;
+}
+.speech-line:last-child { border-bottom: none; }
+.speech-time {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  min-width: 34px;
+  text-align: right;
+  user-select: none;
+}
+.speech-word {
+  font-size: 15px;
+  word-break: break-word;
+}
+.speech-idle {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 24px;
+  color: var(--muted);
+  font-size: 13px;
+  opacity: 0.7;
+}
+.speech-partial { opacity: 0.55; font-style: italic; }
+.speech-help { display: block; font-size: 12px; opacity: 0.75; margin-bottom: 6px; }

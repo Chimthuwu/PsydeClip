@@ -1,3 +1,4 @@
+import { attachSpeechTap } from '../lib/speech-tap';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { AppSettings, CaptureSource, LoopbackDevice } from '../../shared/types';
 import { pickSourceAndCapture, listSources } from '../lib/audio-capture';
@@ -198,6 +199,17 @@ export function useCapture(settings: AppSettings, capturing: boolean) {
     }
     detachPcmTap();
   }, [capturing, stream, settings.recordingFormat, settings.recordMode, settings.bufferSeconds]);
+
+  // 2b-iii. Speech tap: only while capturing AND a Speech view is on, because
+  // the recognizer costs real CPU and a few hundred MB of memory.
+  const speechOn = !settings.vizHidden.includes('speech');
+  useEffect(() => {
+    void window.api.setSpeechActive(speechOn);
+  }, [speechOn]);
+  useEffect(() => {
+    if (!speechOn || !capturing || !stream || !ctxRef.current) return;
+    return attachSpeechTap(ctxRef.current, stream);
+  }, [speechOn, capturing, stream]);
 
   // 2c. Idle-endpoint watch (loopback only). 1.5s of no PCM at all means
   // nothing is playing through the selected output.

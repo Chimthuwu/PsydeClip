@@ -70,6 +70,7 @@ const VISUALIZERS: { value: VisualizerMode; label: string }[] = [
   { value: 'spectrum', label: 'Spectrum bars' },
   { value: 'spectrogram', label: 'Spectrogram' },
   { value: 'history', label: 'History' },
+  { value: 'speech', label: 'Speech' },
 ];
 
 const RECORD_MODES: { value: RecordMode; label: string; help: string }[] = [
@@ -419,6 +420,22 @@ export function SettingsPanel({
               </em>
             </span>
           </label>
+        </section>
+
+        <section>
+          <label>Speech-to-text</label>
+          <span className="speech-help">
+            Turn on the Speech view to see live words. It runs on this computer;
+            nothing is uploaded. Optional: add a Groq API key to also send each
+            saved recording to Groq for a transcript of the whole file.
+          </span>
+          <input
+            type="password"
+            aria-label="Groq API key"
+            value={draft.groqApiKey}
+            onChange={(e) => applyNow({ groqApiKey: e.target.value.trim() })}
+            placeholder="Groq API key (optional)"
+          />
         </section>
 
         <section>

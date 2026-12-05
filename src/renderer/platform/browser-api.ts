@@ -342,6 +342,20 @@ export function createBrowserApi(storage: KeyValueStore = defaultStorage()): Api
     },
 
     /** No native drag source to prepare. */
+    // Speech-to-text runs in the Electron main process only.
+    async setSpeechActive(): Promise<void> {},
+    pushSpeechAudio(): void {},
+    async getSpeech(): Promise<import('../../shared/types').SpeechState> {
+      return { status: 'error', segments: [], partial: '', error: 'Speech-to-text needs the desktop app.' };
+    },
+    async clearSpeech(): Promise<void> {},
+    async transcribeSpeechFile(): Promise<{ ok: boolean; error?: string }> {
+      return { ok: false, error: 'Speech-to-text needs the desktop app.' };
+    },
+    onSpeech(): () => void {
+      return () => {};
+    },
+
     prepareDragFile(): void {
       /* no-op: browsers drag out real files, not synthesised temp ones */
     },

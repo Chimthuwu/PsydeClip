@@ -82,6 +82,12 @@ export function readSettings(): AppSettings {
       // visualizer mode now, so an old file's toggle would only resurrect a
       // second, overlapping grid. Drop the key so it can never come back.
       delete p.showMidiLane;
+      // The Speech view arrived in 4.5.0. A file written before it has no
+      // opinion on it, and "not listed as hidden" would switch the recognizer
+      // on unasked, so start it hidden. `groqApiKey` marks a newer file.
+      if (!('groqApiKey' in p) && Array.isArray(p.vizHidden) && !p.vizHidden.includes('speech')) {
+        p.vizHidden.push('speech');
+      }
     } else if (parsed !== undefined && !Array.isArray(parsed)) {
       // Not a JSON object (e.g. the file holds a bare literal). Fall through to
       // the defaults rather than merging garbage in; the catch below never sees

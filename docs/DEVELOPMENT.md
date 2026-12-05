@@ -257,3 +257,10 @@ The helper lives at `loopback-build/recordr-loopback.exe`. Smoke-test it on its 
 # Capture 5 s of device X to ./capture.raw (Float32-LE stereo)
 ./loopback-build/recordr-loopback.exe capture "<device-id>" 48000 > capture.raw
 ```
+
+## Speech to text
+
+`src/main/transcribe/stt/`: `live.ts` owns the transcript and two worker threads (`worker.ts`), one streaming recognizer and one Whisper pass per finished phrase. `groq.ts` is the optional hosted transcript of a saved file. The renderer sends 16 kHz mono audio from `src/renderer/lib/speech-tap.ts`.
+
+Models live in `models/` (git-ignored) and are fetched by `npm run models`, which `npm run package` runs first. Packaged builds carry them in `resources/stt-models/`.
+

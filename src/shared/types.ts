@@ -36,7 +36,7 @@ export const THEMES: readonly { value: Theme; label: string; swatch: string }[] 
   { value: 'future', label: 'Future', swatch: '#ff3df5' },
 ];
 
-export type VisualizerMode = 'oscilloscope' | 'spectrum' | 'spectrogram' | 'history' | 'midi';
+export type VisualizerMode = 'oscilloscope' | 'spectrum' | 'spectrogram' | 'history' | 'midi' | 'speech';
 
 /**
  * All visualizer modes, in the fixed order the split view lays them out.
@@ -48,6 +48,7 @@ export const VISUALIZER_MODES: readonly VisualizerMode[] = [
   'spectrogram',
   'history',
   'midi',
+  'speech',
 ];
 
 /** User-facing name for each visualizer mode (pane tags, add-tile buttons). */
@@ -57,6 +58,7 @@ export const VISUALIZER_LABELS: Record<VisualizerMode, string> = {
   spectrogram: 'Spectrogram',
   history: 'History',
   midi: 'MIDI',
+  speech: 'Speech',
 };
 
 /**
@@ -273,6 +275,12 @@ export interface AppSettings {
    * Closing the pop-out gives the main window back at a usable size.
    */
   autoPopoutWhenSmall: boolean;
+  /**
+   * Optional Groq API key. Empty (the default) keeps speech-to-text entirely
+   * local. With a key, every SAVED recording is also uploaded to Groq's hosted
+   * Whisper for a transcript of the whole file.
+   */
+  groqApiKey: string;
 }
 
 /**
@@ -293,7 +301,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'aurora',
   visualizer: 'oscilloscope',
   // Everything except the primary mode starts hidden → a single board.
-  vizHidden: ['spectrum', 'spectrogram', 'history', 'midi'],
+  vizHidden: ['spectrum', 'spectrogram', 'history', 'midi', 'speech'],
   vizGain: 1,
   showOscilloscopeOverlay: false,
   bufferSeconds: 5 * 60,
@@ -336,6 +344,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   hideBoardWhenPopped: false,
   hideMainWhenPopped: true,
   autoPopoutWhenSmall: true,
+  groqApiKey: '',
 };
 
 /**
@@ -464,6 +473,16 @@ export const IpcChannel = {
   loopbackStop: 'loopback:stop',
   loopbackSamples: 'loopback:samples',
   loopbackEvent: 'loopback:event',
+  /** Renderer -> main: start or stop the local speech recognizer. */
+  speechSetActive: 'speech:set-active',
+  /** Renderer -> main: 16 kHz mono Int16 PCM from the capture graph. */
+  speechPushAudio: 'speech:push-audio',
+  speechGet: 'speech:get',
+  speechClear: 'speech:clear',
+  /** Renderer -> main: transcribe a saved file through Groq (needs a key). */
+  speechTranscribeFile: 'speech:transcribe-file',
+  /** Main -> every window: the transcript changed. */
+  speechState: 'speech:state',
   /** Stream a dedicated clip recording straight to a temp file on disk. */
   clipStart: 'clip:start',
   clipAppend: 'clip:append',
@@ -604,3 +623,19 @@ export type LoopbackEvent =
   | { type: 'started'; deviceId: string; deviceName: string }
   | { type: 'stopped' }
   | { type: 'error'; message: string };
+
+/** One recognised phrase. Times are ms from the start of listening (or of the file). */
+export interface SpeechSegment {
+  startMs: number;
+  endMs: number;
+  text: string;
+}
+
+/** What the Speech board shows. Main owns it, so every window agrees. */
+export interface SpeechState {
+  status: 'off' | 'loading' | 'listening' | 'file' | 'error';
+  segments: SpeechSegment[];
+  /** Rough text of the phrase still being spoken. */
+  partial: string;
+  error?: string;
+}

@@ -1,3 +1,4 @@
+import { SpeechTrack } from './SpeechTrack';
 import { useEffect, useRef, useState } from 'react';
 import { AnalyserLike, drawVisualizer, drawPianoRollLane, SPECTRO_VISIBLE_SEC } from '../lib/visualizer';
 import { Theme, VisualizerMode } from '../../shared/types';
@@ -105,7 +106,13 @@ function timelineView(
   return model.effectiveViewport(viewport);
 }
 
-export function VisualizerBoard({ analyser, mode, theme, className, idleText, historyModel, isPopout = false, interactive = true, gain = 1, dragReady = true, pianoRoll = null, showOscilloscopeOverlay = false, onTranscribeSelection, onSelectionChange, onDragExport, onDragNotReady }: Props) {
+export function VisualizerBoard(props: Props) {
+  // Speech is text, not a canvas, and reads its own state from main.
+  if (props.mode === 'speech') return <SpeechTrack className={props.className} />;
+  return <CanvasBoard {...props} />;
+}
+
+function CanvasBoard({ analyser, mode, theme, className, idleText, historyModel, isPopout = false, interactive = true, gain = 1, dragReady = true, pianoRoll = null, showOscilloscopeOverlay = false, onTranscribeSelection, onSelectionChange, onDragExport, onDragNotReady }: Props) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const laneRef = useRef<HTMLCanvasElement | null>(null);
   const wrapRef = useRef<HTMLDivElement | null>(null);

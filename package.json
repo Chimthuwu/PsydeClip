@@ -1,6 +1,6 @@
 {
   "name": "psydeclip",
-  "version": "4.4.0",
+  "version": "4.5.0",
   "description": "PsydeClip \u2014 rolling-sampler system audio recorder with oscilloscope, spectrogram and MIDI visualizers",
   "main": "dist/main/index.js",
   "author": "Serge",
@@ -24,8 +24,9 @@
     "verify:midi-lane": "node scripts/verify-midi-lane-check.mjs",
     "verify:midi-grid": "node scripts/verify-midi-grid-draws.mjs",
     "test:packaged": "cross-env RECORDR_APP_DIR=release/win-unpacked electron scripts/transcribe-electron-check.js",
-    "package": "npm run build && npm run seed:wincodesign && electron-builder",
-    "package:dir": "npm run build && npm run seed:wincodesign && electron-builder --dir",
+    "models": "node scripts/fetch-stt-models.mjs",
+    "package": "npm run models && npm run build && npm run seed:wincodesign && electron-builder",
+    "package:dir": "npm run models && npm run build && npm run seed:wincodesign && electron-builder --dir",
     "start": "cross-env NODE_ENV=production electron .",
     "seed:wincodesign": "node scripts/seed-wincodesign.mjs",
     "verify:icon": "node scripts/verify-icon.mjs",
@@ -58,6 +59,7 @@
       "dist/**/*",
       "package.json",
       "node_modules/koffi/**/*",
+      "node_modules/sherpa-onnx/**/*",
       "node_modules/@spotify/basic-pitch/**/*",
       "node_modules/@tensorflow/tfjs/**/*",
       "node_modules/@tensorflow/tfjs-core/**/*",
@@ -74,9 +76,18 @@
       "!**/dist/miniprogram/**"
     ],
     "asarUnpack": [
-      "**/node_modules/koffi/**"
+      "**/node_modules/koffi/**",
+      "**/node_modules/sherpa-onnx/**"
     ],
     "extraResources": [
+      {
+        "from": "models",
+        "to": "stt-models",
+        "filter": [
+          "**/*.int8.onnx",
+          "**/*tokens.txt"
+        ]
+      },
       {
         "from": "loopback-build",
         "to": "loopback-build",
@@ -118,6 +129,7 @@
     "@spotify/basic-pitch": "^1.0.1",
     "@tensorflow/tfjs": "^3.21.0",
     "@tonejs/midi": "^2.0.28",
-    "koffi": "^3.1.5"
+    "koffi": "^3.1.5",
+    "sherpa-onnx": "^1.12.0"
   }
 }

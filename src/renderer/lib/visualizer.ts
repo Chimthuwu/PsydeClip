@@ -81,6 +81,7 @@ export const SMOOTHING_FOR_MODE: Record<VisualizerMode, number> = {
   spectrogram: 0.2,
   history: 0.82,
   midi: 0.82,
+  speech: 0.82,
 };
 
 export class AudioAnalyser implements AnalyserLike {

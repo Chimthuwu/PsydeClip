@@ -1,5 +1,8 @@
 node_modules/
 dist/
+# speech-to-text models (fetched by `npm run models`, too big for git)
+models/
+.wrangler/
 release/
 release-*/
 *.log
