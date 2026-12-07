@@ -303,7 +303,7 @@ function Screenshots() {
         >
           <AppFrame title="live.gif" live>
             <img
-              src="../../psydeclip.gif"
+              src="https://raw.githubusercontent.com/Chimthuwu/PsydeClip/main/psydeclip.gif"
               alt="PsydeClip running live, resizing and docking without losing any of its visualizers"
               width={1144}
               height={599}
