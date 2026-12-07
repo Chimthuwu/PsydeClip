@@ -14,7 +14,7 @@ Press **Save** and the last few minutes land on disk.
 ![typescript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
-<img src="marketing-site/public/shots-user/live-demo.gif" alt="PsydeClip running live, resizing and docking" width="900">
+<img src="psydeclip.gif" alt="PsydeClip running live, resizing and docking" width="900">
 
 </div>
 
